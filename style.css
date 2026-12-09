@@ -89,3 +89,27 @@ h1 {
         height: 75px;
     }
 }
+.cell {
+    transition: all 0.2s ease;
+}
+
+.cell:focus {
+    outline: 3px solid #243b55;
+    outline-offset: 2px;
+}
+
+.cell:not(:empty) {
+    cursor: not-allowed;
+}
+
+#restart {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#restart:hover {
+    transform: scale(1.05);
+}
+
+.game-container {
+    max-width: 100%;
+}
