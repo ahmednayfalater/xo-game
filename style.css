@@ -145,3 +145,8 @@ h1 {
         font-size: 32px;
     }
 }
+.cell.winner {
+    background: #4caf50;
+    color: white;
+    transform: scale(1.05);
+}
