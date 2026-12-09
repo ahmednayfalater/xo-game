@@ -113,3 +113,16 @@ h1 {
 .game-container {
     max-width: 100%;
 }
+
+.cell {
+    color: #243b55;
+    user-select: none;
+}
+
+.cell:nth-child(3n) {
+    margin-right: 0;
+}
+
+.cell:active {
+    transform: scale(0.95);
+}
