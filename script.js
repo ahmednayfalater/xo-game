@@ -30,28 +30,45 @@ function handleCellClick(event) {
 
     checkResult();
 }
-
 function checkResult() {
-    let roundWon = false;
+    const winningCells = getWinningCombination();
 
-    for (const condition of winningConditions) {
-        const [a, b, c] = condition;
+    if (winningCells) {
+        winningCells.forEach(index => {
+            cells[index].classList.add("winner");
+        });
 
-        if (
-            gameState[a] &&
-            gameState[a] === gameState[b] &&
-            gameState[a] === gameState[c]
-        ) {
-            roundWon = true;
-            break;
-        }
+        statusText.textContent = `Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
     }
+
+    if (!gameState.includes("")) {
+        statusText.textContent = "Game Draw!";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusText.textContent = `Player ${currentPlayer}'s turn`;
+}
 
    if (roundWon) {
     const winningCells = winningConditions.find(condition =>
         condition.every(index => gameState[index] === currentPlayer)
     );
 
+    function getWinningCombination() {
+    return winningConditions.find(condition => {
+        const [a, b, c] = condition;
+
+        return (
+            gameState[a] !== "" &&
+            gameState[a] === gameState[b] &&
+            gameState[a] === gameState[c]
+        );
+    });
+}
     winningCells.forEach(index => {
         cells[index].classList.add("winner");
     });
@@ -69,7 +86,7 @@ function checkResult() {
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
     statusText.textContent = `Player ${currentPlayer}'s turn`;
-}
+
 function restartGame() {
     currentPlayer = "X";
     gameActive = true;
