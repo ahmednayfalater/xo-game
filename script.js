@@ -1,6 +1,7 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartButton = document.getElementById("restart");
+const resetScoreButton = document.getElementById("reset-score");
 
 const scoreXText = document.getElementById("score-x");
 const scoreOText = document.getElementById("score-o");
@@ -94,3 +95,12 @@ cells.forEach(cell => {
 });
 
 restartButton.addEventListener("click", restartGame);
+
+function resetScores() {
+    scoreX = 0;
+    scoreO = 0;
+    scoreXText.textContent = scoreX;
+    scoreOText.textContent = scoreO;
+}
+
+resetScoreButton.addEventListener("click", resetScores);
