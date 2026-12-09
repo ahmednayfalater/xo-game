@@ -47,11 +47,19 @@ function checkResult() {
         }
     }
 
-    if (roundWon) {
-        statusText.textContent = `Player ${currentPlayer} Wins!`;
-        gameActive = false;
-        return;
-    }
+   if (roundWon) {
+    const winningCells = winningConditions.find(condition =>
+        condition.every(index => gameState[index] === currentPlayer)
+    );
+
+    winningCells.forEach(index => {
+        cells[index].classList.add("winner");
+    });
+
+    statusText.textContent = `Player ${currentPlayer} Wins!`;
+    gameActive = false;
+    return;
+}
 
     if (!gameState.includes("")) {
         statusText.textContent = "Game Draw!";
