@@ -18,13 +18,13 @@ const winningConditions = [
 ];
 
 function handleCellClick(event) {
-    const clickedCell = event.target;
-    const clickedIndex = [...cells].indexOf(clickedCell);
+    const clickedCell = event.target.closest(".cell");
 
-    if (gameState[clickedIndex] !== "" || !gameActive) {
+    if (!clickedCell) {
         return;
     }
 
+    const clickedIndex = [...cells].indexOf(clickedCell);
     gameState[clickedIndex] = currentPlayer;
     clickedCell.textContent = currentPlayer;
 
