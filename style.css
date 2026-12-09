@@ -126,3 +126,22 @@ h1 {
 .cell:active {
     transform: scale(0.95);
 }
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .game-container {
+        padding: 18px;
+    }
+
+    .board {
+        gap: 7px;
+    }
+
+    .cell {
+        height: 70px;
+        font-size: 32px;
+    }
+}
