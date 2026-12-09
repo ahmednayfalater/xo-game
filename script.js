@@ -25,11 +25,6 @@ function handleCellClick(event) {
     }
 
     const clickedIndex = [...cells].indexOf(clickedCell);
-    gameState[clickedIndex] = currentPlayer;
-    clickedCell.textContent = currentPlayer;
-
-    checkResult();
-}
 function checkResult() {
     const winningCells = getWinningCombination();
 
