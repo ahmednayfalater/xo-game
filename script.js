@@ -70,7 +70,6 @@ function checkResult() {
     currentPlayer = currentPlayer === "X" ? "O" : "X";
     statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
-
 function restartGame() {
     currentPlayer = "X";
     gameActive = true;
@@ -78,6 +77,7 @@ function restartGame() {
 
     cells.forEach(cell => {
         cell.textContent = "";
+        cell.classList.remove("winner");
     });
 
     statusText.textContent = "Player X's turn";
