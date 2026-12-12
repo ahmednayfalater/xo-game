@@ -2,6 +2,8 @@
 
 A simple Tic Tac Toe game built using HTML, CSS, and JavaScript.
 
+![Tic Tac Toe game screenshot](screenshots/game.png)
+
 ## Features
 - Two-player gameplay (X and O).
 - Automatic winner detection.
